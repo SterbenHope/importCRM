@@ -1,0 +1,27 @@
+{
+  "name": "crm-import",
+  "version": "1.0.0",
+  "description": "CRM - Категоризатор товаров из Excel с помощью Claude API",
+  "scripts": {
+    "start": "node backend/start.js",
+    "build": "vite build",
+    "build:watch": "vite build --watch",
+    "backend:all": "node backend/start.js",
+    "backend:start": "node backend/server.js",
+    "backend:bot": "node backend/telegramBotWorker.js",
+    "audit:encoding": "python scripts/audit-encoding.py",
+    "create-vba-template": "node scripts/create-vba-template.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.0",
+    "exceljs": "^4.4.0",
+    "pg": "^8.19.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "vite": "^5.0.0"
+  }
+}

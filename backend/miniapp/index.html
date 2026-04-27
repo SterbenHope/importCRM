@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>CRM Catalog Mini App</title>
+  <link rel="stylesheet" href="/miniapp/styles.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="app" id="appRoot">
+    <header class="header">
+      <div>
+        <h1>Каталог</h1>
+        <p id="userLine" class="muted">Загрузка профиля...</p>
+      </div>
+      <div class="row compact">
+        <span id="realtimeStatus" title="Статус realtime-подключения"></span>
+        <button id="refreshBtn" class="btn secondary" type="button">Обновить</button>
+      </div>
+    </header>
+
+    <section class="card" id="profileCard">
+      <h2>Профиль</h2>
+      <p class="muted">Перед заказом заполните данные клиента и компании.</p>
+      <div class="grid two">
+        <label>
+          <span>Имя</span>
+          <input id="fullNameInput" type="text" placeholder="Иван Иванов" />
+        </label>
+        <label>
+          <span>Компания</span>
+          <input id="companyNameInput" type="text" placeholder="ООО Ромашка" />
+        </label>
+      </div>
+      <label>
+        <span>ИНН</span>
+        <input id="companyInnInput" type="text" inputmode="numeric" placeholder="10 или 12 цифр" />
+      </label>
+      <div class="row">
+        <button id="saveProfileBtn" class="btn" type="button">Сохранить профиль</button>
+        <span id="profileStatus" class="muted"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row spread">
+        <h2>Каталог</h2>
+        <div class="row compact">
+          <select id="supplierSelect"></select>
+          <input id="searchInput" type="text" placeholder="Поиск" />
+          <button id="searchBtn" class="btn secondary" type="button">Найти</button>
+        </div>
+      </div>
+      <div id="categoryFilter" class="category-filter"></div>
+      <div id="catalogInfo" class="muted">Загрузка каталога...</div>
+      <div id="catalogList" class="list"></div>
+    </section>
+
+    <section class="card">
+      <div class="row spread">
+        <h2>Резерв</h2>
+        <button id="reserveBtn" class="btn" type="button">Забронировать</button>
+      </div>
+      <div id="cartList" class="list"></div>
+      <div id="cartTotals" class="muted"></div>
+    </section>
+
+    <section class="card">
+      <div class="row spread">
+        <h2>Мои заказы</h2>
+        <button id="ordersRefreshBtn" class="btn secondary" type="button">Обновить</button>
+      </div>
+      <div id="ordersList" class="list"></div>
+    </section>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="/miniapp/app.js"></script>
+</body>
+</html>
